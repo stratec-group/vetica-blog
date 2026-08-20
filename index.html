@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280">
+<title>Vética — Blog y recursos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:#FFFAF8;color:#0a0a0a;min-width:1280px;overflow-x:hidden;}
+:root{
+  --v:#002612; --lima:#E6FF82; --lila:#E3C5F9;
+  --lila-mid:#C9A8F0; --lila-dark:#7B4FBF; --lila-pale:#F5EEFF;
+  --crema:#FFFAF8; --crema2:#F2EBE2; --negro:#0a0a0a;
+  --tx:#1a1a1a; --tx2:#444; --tx3:#777; --border:#E0D8CE;
+}
+
+/* ── NAV ── */
+nav{
+  position:sticky;top:0;z-index:200;
+  background:var(--negro);
+  border-bottom:1px solid rgba(255,255,255,.07);
+  height:70px;padding:0 60px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.nav-logo-wrap{width:148px;height:42px;flex-shrink:0;}
+.nav-links{display:flex;gap:32px;}
+.nav-links a{
+  font-size:14px;font-weight:500;color:rgba(255,250,248,.6);
+  text-decoration:none;letter-spacing:-.01em;transition:color .2s;
+}
+.nav-links a:hover{color:var(--lima);}
+.nav-links a.active{color:var(--lima);font-weight:700;}
+.nav-right{display:flex;align-items:center;gap:14px;}
+.nav-wa{
+  font-size:13px;font-weight:500;color:rgba(255,250,248,.6);
+  text-decoration:none;display:flex;align-items:center;gap:6px;
+  padding:8px 16px;border-radius:100px;
+  border:1px solid rgba(255,255,255,.15);transition:border-color .2s,color .2s;
+}
+.nav-wa:hover{border-color:var(--lila);color:var(--lila);}
+.nav-cta{
+  background:var(--lima);color:var(--v);
+  font-size:13px;font-weight:700;letter-spacing:-.01em;
+  padding:10px 22px;border-radius:100px;text-decoration:none;
+  transition:opacity .2s;
+}
+.nav-cta:hover{opacity:.88;}
+
+/* ── HERO — negro con artículo destacado ── */
+.hero{
+  background:var(--negro);
+  padding:72px 60px 0;
+  overflow:hidden;
+}
+.hero-top{
+  display:flex;justify-content:space-between;
+  align-items:flex-end;margin-bottom:48px;
+}
+.hero-top-left{}
+.hero-kicker{
+  font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(255,250,248,.3);margin-bottom:20px;
+  display:flex;align-items:center;gap:12px;
+}
+.hero-kicker::before{content:'';width:28px;height:1px;background:rgba(255,255,255,.15);}
+.hero-h1{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:72px;line-height:.92;color:var(--crema);
+  letter-spacing:-.04em;
+}
+.hero-h1 .ac{color:var(--lima);}
+.hero-top-right{
+  max-width:340px;padding-bottom:8px;
+}
+.hero-top-right p{
+  font-size:16px;font-weight:300;color:rgba(255,250,248,.5);
+  line-height:1.72;
+}
+
+/* Artículo destacado: imagen grande + info lateral */
+.hero-featured{
+  display:grid;grid-template-columns:1fr 360px;
+  gap:0;border-radius:20px 20px 0 0;overflow:hidden;
+  min-height:440px;
+}
+.hero-featured-img{
+  position:relative;overflow:hidden;
+}
+.hero-featured-img img{
+  width:100%;height:100%;object-fit:cover;
+  object-position:center 30%;display:block;
+  transition:transform .5s;filter:brightness(.75);
+}
+.hero-featured-img:hover img{transform:scale(1.03);}
+.hero-featured-img-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(120deg,rgba(0,0,0,.5) 0%,transparent 60%);
+}
+.hero-feat-cat{
+  position:absolute;top:24px;left:24px;
+  background:var(--lila);border-radius:100px;
+  font-size:11px;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--lila-dark);
+  padding:5px 14px;
+}
+.hero-feat-label{
+  position:absolute;bottom:24px;left:24px;
+}
+.hero-feat-label span{
+  font-size:12px;color:rgba(255,255,255,.5);
+  text-transform:uppercase;letter-spacing:.08em;
+}
+.hero-featured-side{
+  background:#111;padding:36px 32px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  border-left:1px solid rgba(255,255,255,.07);
+}
+.hero-feat-tag{
+  display:inline-block;background:rgba(230,255,130,.12);
+  border:1px solid rgba(230,255,130,.2);border-radius:100px;
+  font-size:11px;font-weight:600;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--lima);
+  padding:4px 12px;margin-bottom:16px;width:fit-content;
+}
+.hero-featured-side h2{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:24px;line-height:1.15;letter-spacing:-.02em;
+  color:#fff;margin-bottom:14px;
+}
+.hero-featured-side p{
+  font-size:14px;color:rgba(255,255,255,.48);
+  line-height:1.7;flex:1;
+}
+.hero-feat-meta{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:28px;padding-top:20px;
+  border-top:1px solid rgba(255,255,255,.08);
+}
+.hero-feat-meta span{font-size:12px;color:rgba(255,255,255,.3);}
+.hero-feat-read{
+  font-size:13px;font-weight:700;color:var(--lima);
+  text-decoration:none;display:flex;align-items:center;gap:5px;
+  transition:gap .2s;
+}
+.hero-feat-read:hover{gap:9px;}
+
+/* ── FILTROS / CATEGORÍAS ── */
+.filtros{
+  background:var(--crema);
+  border-bottom:1px solid var(--border);
+  padding:0 60px;
+  display:flex;align-items:center;gap:0;
+  overflow-x:auto;
+}
+.filtro{
+  font-size:13px;font-weight:600;color:var(--tx3);
+  padding:18px 22px;border-bottom:2px solid transparent;
+  cursor:pointer;white-space:nowrap;transition:color .2s,border-color .2s;
+  text-decoration:none;display:block;letter-spacing:-.01em;
+}
+.filtro:hover{color:var(--v);}
+.filtro.active{color:var(--v);border-bottom-color:var(--v);}
+
+/* ── ARTÍCULOS GRID ── */
+.articulos{
+  padding:72px 60px;background:var(--crema);
+}
+.articulos-header{
+  display:flex;justify-content:space-between;
+  align-items:center;margin-bottom:48px;
+}
+.articulos-header h2{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:36px;letter-spacing:-.03em;color:var(--tx);
+}
+.articulos-header h2 .ac{color:var(--v);}
+.articulos-count{
+  font-size:13px;color:var(--tx3);
+}
+
+/* Grid principal: 3 columnas */
+.art-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.art-card{
+  background:#fff;border:1px solid var(--border);
+  border-radius:18px;overflow:hidden;
+  transition:box-shadow .25s,transform .25s;
+  cursor:pointer;display:flex;flex-direction:column;
+}
+.art-card:hover{
+  box-shadow:0 10px 36px rgba(0,0,0,.09);
+  transform:translateY(-3px);
+}
+.art-card-img{
+  position:relative;overflow:hidden;flex-shrink:0;
+}
+.art-card-img img{
+  width:100%;height:200px;object-fit:cover;
+  display:block;transition:transform .4s;
+  filter:brightness(.9);
+}
+.art-card:hover .art-card-img img{transform:scale(1.04);filter:brightness(.85);}
+.art-cat{
+  position:absolute;top:14px;left:14px;
+  border-radius:100px;font-size:11px;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;
+}
+.art-cat.lila{background:var(--lila);color:var(--lila-dark);}
+.art-cat.lima{background:var(--lima);color:var(--v);}
+.art-cat.blanco{background:rgba(255,255,255,.9);color:var(--negro);}
+.art-cat.verde{background:var(--v);color:var(--lima);}
+.art-card-body{padding:22px 22px 24px;flex:1;display:flex;flex-direction:column;}
+.art-card-body h3{
+  font-family:'Syne',sans-serif;font-weight:700;
+  font-size:17px;color:var(--tx);line-height:1.3;
+  letter-spacing:-.02em;margin-bottom:10px;
+}
+.art-card-body p{
+  font-size:14px;color:var(--tx2);line-height:1.65;flex:1;
+}
+.art-meta{
+  margin-top:18px;padding-top:16px;
+  border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.art-meta-left{font-size:12px;color:var(--tx3);display:flex;align-items:center;gap:8px;}
+.art-meta-left::before{
+  content:'';width:12px;height:1px;background:var(--border);
+}
+.art-read-link{
+  font-size:12px;font-weight:700;color:var(--v);
+  text-decoration:none;display:flex;align-items:center;gap:4px;
+  transition:gap .2s;
+}
+.art-read-link:hover{gap:8px;}
+
+/* ── BANNER NEWSLETTER ── */
+.newsletter{
+  margin:0 60px;border-radius:20px;
+  background:var(--v);
+  padding:52px 56px;
+  display:grid;grid-template-columns:1fr auto;
+  gap:60px;align-items:center;
+  margin-bottom:72px;
+}
+.newsletter h3{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:32px;line-height:1.1;letter-spacing:-.03em;
+  color:var(--crema);margin-bottom:8px;
+}
+.newsletter h3 .ac{color:var(--lima);}
+.newsletter p{font-size:15px;color:rgba(255,250,248,.52);line-height:1.65;}
+.newsletter-form{display:flex;gap:10px;flex-shrink:0;}
+.newsletter-input{
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);
+  border-radius:100px;padding:13px 22px;
+  font-size:14px;font-family:'DM Sans',sans-serif;
+  color:var(--crema);width:260px;outline:none;
+  transition:border-color .2s;
+}
+.newsletter-input::placeholder{color:rgba(255,250,248,.3);}
+.newsletter-input:focus{border-color:var(--lila);}
+.newsletter-btn{
+  background:var(--lima);color:var(--v);
+  font-size:13px;font-weight:700;
+  padding:13px 24px;border-radius:100px;
+  border:none;cursor:pointer;white-space:nowrap;
+  transition:opacity .2s;font-family:'DM Sans',sans-serif;
+}
+.newsletter-btn:hover{opacity:.88;}
+
+/* ── MÁS ARTÍCULOS (segunda fila) ── */
+.art-grid-2{
+  padding:0 60px 80px;
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:20px;background:var(--crema);
+}
+
+/* ── RECURSOS DESCARGABLES ── */
+.recursos{
+  background:var(--lila);padding:88px 60px;
+}
+.recursos-top{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:72px;align-items:end;margin-bottom:52px;
+}
+.recursos-top h2{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:44px;line-height:1.0;letter-spacing:-.03em;color:var(--negro);
+}
+.recursos-top h2 .ac{color:var(--lila-dark);}
+.recursos-top p{font-size:16px;color:rgba(0,0,0,.52);line-height:1.75;}
+.recursos-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.recurso-card{
+  background:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.9);
+  border-radius:18px;padding:28px;
+  display:flex;flex-direction:column;
+  transition:background .2s,transform .2s;cursor:pointer;
+}
+.recurso-card:hover{background:rgba(255,255,255,.85);transform:translateY(-2px);}
+.recurso-icon{
+  width:52px;height:52px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;margin-bottom:18px;flex-shrink:0;
+}
+.recurso-icon.v{background:var(--v);}
+.recurso-icon.negro{background:var(--negro);}
+.recurso-card h4{
+  font-family:'Syne',sans-serif;font-weight:700;
+  font-size:17px;color:var(--negro);letter-spacing:-.02em;
+  margin-bottom:8px;line-height:1.25;
+}
+.recurso-card p{font-size:14px;color:rgba(0,0,0,.52);line-height:1.65;flex:1;}
+.recurso-download{
+  margin-top:20px;font-size:13px;font-weight:700;
+  color:var(--lila-dark);display:flex;align-items:center;gap:6px;
+  text-decoration:none;
+}
+.recurso-download svg{flex-shrink:0;}
+
+/* ── TEMAS POPULARES ── */
+.temas{
+  padding:72px 60px;background:var(--crema2);
+}
+.temas h2{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:36px;letter-spacing:-.03em;color:var(--tx);
+  margin-bottom:32px;
+}
+.temas h2 .ac{color:var(--v);}
+.temas-pills{display:flex;flex-wrap:wrap;gap:10px;}
+.tema-pill{
+  display:flex;align-items:center;gap:8px;
+  padding:10px 20px;border-radius:100px;
+  font-size:14px;font-weight:500;cursor:pointer;
+  text-decoration:none;transition:transform .2s;
+}
+.tema-pill:hover{transform:translateY(-1px);}
+.tema-pill.v{background:var(--v);color:var(--lima);}
+.tema-pill.lila{background:var(--lila);color:var(--lila-dark);border:1px solid rgba(123,79,191,.2);}
+.tema-pill.white{background:#fff;color:var(--tx);border:1px solid var(--border);}
+.tema-pill.lima{background:var(--lima);color:var(--v);}
+.tema-pill.negro{background:var(--negro);color:rgba(255,250,248,.8);}
+.tema-count{
+  font-size:11px;font-weight:700;
+  opacity:.55;
+}
+
+/* ── CTA FINAL ── */
+.cta{display:grid;grid-template-columns:1fr 1fr;min-height:440px;}
+.cta-left{
+  background:var(--lima);padding:80px 60px;
+  display:flex;flex-direction:column;justify-content:center;
+  border-right:1px solid rgba(0,38,18,.1);
+}
+.cta-eyebrow{
+  font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(0,38,18,.42);margin-bottom:24px;
+  display:flex;align-items:center;gap:10px;
+}
+.cta-eyebrow::before{content:'';width:24px;height:1px;background:rgba(0,38,18,.22);display:block;}
+.cta-left h2{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:44px;line-height:.95;letter-spacing:-.04em;
+  color:var(--v);margin-bottom:20px;
+}
+.cta-left p{font-size:16px;color:rgba(0,38,18,.58);line-height:1.72;}
+.cta-right{
+  background:var(--v);padding:80px 60px;
+  display:flex;flex-direction:column;justify-content:center;gap:22px;
+}
+.cta-btns{display:flex;flex-direction:column;gap:12px;}
+.btn-cta-lima{
+  background:var(--lima);color:var(--v);font-size:15px;font-weight:700;
+  padding:16px 32px;border-radius:100px;text-decoration:none;
+  text-align:center;transition:transform .15s;
+}
+.btn-cta-lima:hover{transform:translateY(-1px);}
+.btn-cta-lila{
+  background:rgba(227,197,249,.1);border:1.5px solid var(--lila);color:var(--lila);
+  font-size:15px;font-weight:600;padding:15px 32px;border-radius:100px;
+  text-decoration:none;text-align:center;
+  display:flex;align-items:center;justify-content:center;gap:8px;transition:background .2s;
+}
+.btn-cta-lila:hover{background:rgba(227,197,249,.18);}
+.cta-trust{display:flex;flex-direction:column;gap:9px;}
+.cta-trust-item{
+  font-size:13px;color:rgba(255,250,248,.42);
+  display:flex;align-items:center;gap:10px;
+}
+.cta-trust-item::before{
+  content:'';width:4px;height:4px;border-radius:50%;
+  background:var(--lima);flex-shrink:0;
+}
+.cta-contact{border-top:1px solid rgba(255,255,255,.08);padding-top:20px;}
+.cta-contact p{
+  font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  color:rgba(255,255,255,.22);margin-bottom:14px;
+}
+.cta-contact-row{
+  font-size:14px;color:rgba(255,250,248,.55);
+  margin-bottom:10px;display:flex;align-items:center;gap:10px;
+}
+
+/* ── FOOTER ── */
+footer{background:var(--negro);padding:64px 60px 32px;border-top:1px solid rgba(255,255,255,.07);}
+.footer-top{
+  display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;
+  gap:40px;padding-bottom:52px;
+  border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:32px;
+}
+.footer-logo-wrap{width:148px;height:42px;margin-bottom:16px;}
+.footer-desc{font-size:13px;color:rgba(255,255,255,.3);line-height:1.7;margin-bottom:22px;max-width:230px;}
+.footer-social{display:flex;gap:8px;}
+.social-pill{
+  border:1px solid rgba(255,255,255,.14);border-radius:100px;
+  padding:6px 14px;font-size:12px;color:rgba(255,255,255,.4);cursor:pointer;
+  transition:border-color .2s,color .2s;
+}
+.social-pill:hover{border-color:var(--lila);color:var(--lila);}
+.footer-col h5{
+  font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(255,255,255,.22);margin-bottom:18px;
+}
+.footer-col a{
+  display:block;font-size:14px;color:rgba(255,255,255,.5);
+  text-decoration:none;margin-bottom:10px;transition:color .2s;
+}
+.footer-col a:hover{color:var(--lima);}
+.footer-col a.active{color:var(--lima);font-weight:500;}
+.footer-bottom{
+  display:flex;justify-content:space-between;
+  font-size:12px;color:rgba(255,255,255,.18);
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV negro (distinto a todas las demás páginas) ── -->
+<nav>
+  <div class="nav-logo-wrap"><svg width="100%" height="100%" id="Capa_1" xmlns="http://www.w3.org/2000/svg" viewBox="100 255 530 210"><defs><style>.ld-1{fill:#e6ff82;}.ld-1,.ld-2{stroke-width:0px;}.ld-2{fill:#002612;}</style></defs><path class="ld-1" d="M222.4,293.7l13.39-16.14h-13.73l-9.27,16.14h9.61ZM256.73,408.02h-64.03v-41.2h57.16v-12.01h-57.16v-41.2h62.31v-12.01h-77.07v118.44h78.79v-12.01Z"/><path class="ld-1" d="M366.59,313.61v-12.01h-99.21v12.01h42.23v106.42h14.76v-106.42h42.23Z"/><path class="ld-1" d="M398.51,420.03v-118.44h-14.76v118.44h14.76Z"/><path class="ld-1" d="M475.93,299.19c-33.64,0-55.96,26.09-55.96,62.14s19.23,61.11,53.73,61.11c31.24,0,47.2-18.71,49.43-40.17l.17-1.72h-14.76l-.34,1.72c-3.43,16.99-13.9,28.49-33.64,28.49-23.34,0-38.11-20.94-38.11-50.12s14.93-49.78,39.14-49.78c19.74,0,30.21,11.5,33.64,28.49l.34,1.72h14.76l-.17-1.72c-2.4-23.17-18.2-40.17-48.23-40.17Z"/><path class="ld-1" d="M165.76,300.8h-12.23l-11.01,108.12h-12.54l-11.01-108.12h-12.23l12.23,120.36h34.56l12.23-120.36Z"/><path class="ld-1" d="M593.27,420.56l-12.23-120.36h-34.56l-12.23,120.36h12.23l4.43-43.89h25.54l4.59,43.89h12.23ZM552.13,364.43l5.35-52h12.54l5.2,52h-23.09Z"/></svg></div>
+  <div class="nav-links">
+    <a href="#">Servicios</a>
+    <a href="#">Cómo trabajamos</a>
+    <a href="#">Nosotros</a>
+    <a href="#" class="active">Blog</a>
+    <a href="#">Contacto</a>
+  </div>
+  <div class="nav-right">
+    <a href="#" class="nav-wa">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+      WhatsApp
+    </a>
+    <a href="#" class="nav-cta">Agenda una asesoría</a>
+  </div>
+</nav>
+
+<!-- ── HERO negro con artículo destacado ── -->
+<section class="hero">
+  <div class="hero-top">
+    <div class="hero-top-left">
+      <div class="hero-kicker">Blog y recursos</div>
+      <h1 class="hero-h1">Legal explicado<br>para <span class="ac">personas reales.</span></h1>
+    </div>
+    <div class="hero-top-right">
+      <p>Sin tecnicismos. Sin lenguaje jurídico innecesario. Artículos, guías y recursos para que tomes mejores decisiones legales en tu negocio y tu vida.</p>
+    </div>
+  </div>
+
+  <!-- Artículo destacado -->
+  <div class="hero-featured">
+    <div class="hero-featured-img">
+      <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1200&h=880&q=80&fit=crop" alt="Registro de marca">
+      <div class="hero-featured-img-overlay"></div>
+      <span class="hero-feat-cat">Artículo destacado</span>
+    </div>
+    <div class="hero-featured-side">
+      <div>
+        <span class="hero-feat-tag">Marcas</span>
+        <h2>5 errores al registrar tu marca en Colombia (y cómo evitarlos)</h2>
+        <p>Registrar una marca parece sencillo, pero hay decisiones que pueden costarte años de trabajo y miles de pesos. Aquí los errores más comunes y cómo prevenirlos antes de que sea tarde.</p>
+      </div>
+      <div class="hero-feat-meta">
+        <span>8 min · Propiedad intelectual</span>
+        <a href="#" class="hero-feat-read">Leer artículo →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FILTROS ── -->
+<div class="filtros">
+  <a href="#" class="filtro active">Todos</a>
+  <a href="#" class="filtro">Marcas y PI</a>
+  <a href="#" class="filtro">Derecho corporativo</a>
+  <a href="#" class="filtro">Contratos</a>
+  <a href="#" class="filtro">Inmuebles</a>
+  <a href="#" class="filtro">Negocios digitales</a>
+  <a href="#" class="filtro">Recursos</a>
+</div>
+
+<!-- ── ARTÍCULOS — primera fila ── -->
+<section class="articulos">
+  <div class="articulos-header">
+    <h2>Artículos <span class="ac">recientes</span></h2>
+    <span class="articulos-count">Mostrando 6 de 18 artículos</span>
+  </div>
+  <div class="art-grid">
+
+    <div class="art-card">
+      <div class="art-card-img">
+        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=700&h=400&q=80&fit=crop" alt="Inmuebles">
+        <span class="art-cat lima">Contratos</span>
+      </div>
+      <div class="art-card-body">
+        <h3>Qué revisar antes de firmar la promesa de compraventa de un inmueble</h3>
+        <p>Antes de comprometerte, hay siete cosas que deben estar en orden. Te las explicamos sin lenguaje notarial ni tecnicismos.</p>
+        <div class="art-meta">
+          <span class="art-meta-left">4 min · Inmuebles</span>
+          <a href="#" class="art-read-link">Leer →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="art-card">
+      <div class="art-card-img">
+        <img src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=700&h=400&q=80&fit=crop" alt="Startup">
+        <span class="art-cat blanco">Corporativo</span>
+      </div>
+      <div class="art-card-body">
+        <h3>¿SAS o SA? Cómo elegir la estructura correcta para tu empresa</h3>
+        <p>La decisión de qué tipo de empresa constituir tiene consecuencias reales. Aquí una guía directa para elegir bien desde el inicio.</p>
+        <div class="art-meta">
+          <span class="art-meta-left">6 min · Derecho corporativo</span>
+          <a href="#" class="art-read-link">Leer →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="art-card">
+      <div class="art-card-img">
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=700&h=400&q=80&fit=crop" alt="Digital">
+        <span class="art-cat lila">Negocios digitales</span>
+      </div>
+      <div class="art-card-body">
+        <h3>Política de privacidad para tu e-commerce: por qué no es opcional</h3>
+        <p>Si tienes una tienda online o plataforma digital, necesitas una política de privacidad real. No el copy-paste genérico que nadie lee.</p>
+        <div class="art-meta">
+          <span class="art-meta-left">5 min · Datos y privacidad</span>
+          <a href="#" class="art-read-link">Leer →</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── NEWSLETTER ── -->
+<div class="newsletter">
+  <div>
+    <h3>Legal claro,<br>directo a tu <span class="ac">correo.</span></h3>
+    <p>Un artículo al mes. Sin spam, sin lenguaje jurídico, sin relleno. Solo lo que necesitas saber para tomar mejores decisiones legales.</p>
+  </div>
+  <div class="newsletter-form">
+    <input class="newsletter-input" type="email" placeholder="tu@correo.com">
+    <button class="newsletter-btn">Suscribirme →</button>
+  </div>
+</div>
+
+<!-- ── MÁS ARTÍCULOS ── -->
+<div class="art-grid-2">
+
+  <div class="art-card">
+    <div class="art-card-img">
+      <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=700&h=400&q=80&fit=crop&crop=top" alt="Acuerdo">
+      <span class="art-cat verde">Corporativo</span>
+    </div>
+    <div class="art-card-body">
+      <h3>Qué debe tener un acuerdo de accionistas para protegerte de verdad</h3>
+      <p>No es un documento de trámite. Es el contrato que define qué pasa si un socio quiere salir, si hay desacuerdo o si entra un inversionista.</p>
+      <div class="art-meta">
+        <span class="art-meta-left">7 min · Gobierno corporativo</span>
+        <a href="#" class="art-read-link">Leer →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="art-card">
+    <div class="art-card-img">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&h=400&q=80&fit=crop" alt="Marca creativa">
+      <span class="art-cat lila">Marcas</span>
+    </div>
+    <div class="art-card-body">
+      <h3>¿Puedes registrar el nombre de tu Instagram como marca?</h3>
+      <p>La respuesta corta es sí — pero hay condiciones importantes. Te explicamos cómo funciona y qué pasa si alguien más lo registra primero.</p>
+      <div class="art-meta">
+        <span class="art-meta-left">4 min · Propiedad intelectual</span>
+        <a href="#" class="art-read-link">Leer →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="art-card">
+    <div class="art-card-img">
+      <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=700&h=400&q=80&fit=crop" alt="Contratos">
+      <span class="art-cat lima">Contratos</span>
+    </div>
+    <div class="art-card-body">
+      <h3>Los 3 contratos que toda empresa debería tener desde el primer día</h3>
+      <p>La mayoría de los problemas legales empresariales comienzan por no tener los contratos básicos en orden. Aquí los tres más importantes.</p>
+      <div class="art-meta">
+        <span class="art-meta-left">6 min · Contratos</span>
+        <a href="#" class="art-read-link">Leer →</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Cargar más -->
+<div style="background:var(--crema);padding:0 60px 80px;display:flex;justify-content:center;">
+  <a href="#" style="
+    border:1.5px solid var(--border);color:var(--tx2);
+    font-size:14px;font-weight:600;padding:14px 32px;
+    border-radius:100px;text-decoration:none;
+    transition:border-color .2s,color .2s;
+  ">Ver más artículos →</a>
+</div>
+
+<!-- ── RECURSOS DESCARGABLES ── -->
+<section class="recursos">
+  <div class="recursos-top">
+    <div>
+      <h2>Recursos<br><span class="ac">gratuitos</span></h2>
+    </div>
+    <p>Guías, checklists y plantillas para que tomes mejores decisiones legales — sin necesidad de hablar con un abogado primero. Descárgalos sin costo.</p>
+  </div>
+  <div class="recursos-grid">
+    <div class="recurso-card">
+      <div class="recurso-icon v">📋</div>
+      <h4>Checklist legal para emprendedores</h4>
+      <p>Todo lo que debes tener en orden legal antes de lanzar tu negocio — en un formato simple y accionable.</p>
+      <a href="#" class="recurso-download">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Descargar PDF gratis
+      </a>
+    </div>
+    <div class="recurso-card">
+      <div class="recurso-icon negro">🏠</div>
+      <h4>Guía para comprar inmueble con seguridad</h4>
+      <p>Paso a paso: qué revisar, qué preguntar y qué no firmar antes de cerrar la compraventa de tu inmueble.</p>
+      <a href="#" class="recurso-download">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Descargar PDF gratis
+      </a>
+    </div>
+    <div class="recurso-card">
+      <div class="recurso-icon v">🛡️</div>
+      <h4>Guía de protección de marca en Colombia</h4>
+      <p>Qué protege una marca registrada, cómo se registra y qué hacer si alguien usa tu nombre sin permiso.</p>
+      <a href="#" class="recurso-download">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Descargar PDF gratis
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── TEMAS ── -->
+<section class="temas">
+  <h2>Explorar por <span class="ac">tema</span></h2>
+  <div class="temas-pills">
+    <a href="#" class="tema-pill v">Registro de marca <span class="tema-count">· 6</span></a>
+    <a href="#" class="tema-pill lila">Contratos comerciales <span class="tema-count">· 4</span></a>
+    <a href="#" class="tema-pill white">Constitución de empresas <span class="tema-count">· 3</span></a>
+    <a href="#" class="tema-pill lima">Compraventa de inmuebles <span class="tema-count">· 4</span></a>
+    <a href="#" class="tema-pill negro">Datos y privacidad <span class="tema-count">· 3</span></a>
+    <a href="#" class="tema-pill white">Acuerdos de accionistas <span class="tema-count">· 2</span></a>
+    <a href="#" class="tema-pill lila">Propiedad intelectual <span class="tema-count">· 5</span></a>
+    <a href="#" class="tema-pill white">Negocios digitales <span class="tema-count">· 4</span></a>
+    <a href="#" class="tema-pill v">Franquicias <span class="tema-count">· 2</span></a>
+    <a href="#" class="tema-pill lima">Startups <span class="tema-count">· 3</span></a>
+    <a href="#" class="tema-pill white">Gobierno corporativo <span class="tema-count">· 2</span></a>
+    <a href="#" class="tema-pill negro">Inteligencia artificial <span class="tema-count">· 2</span></a>
+  </div>
+</section>
+
+<!-- ── CTA FINAL ── -->
+<section class="cta">
+  <div class="cta-left">
+    <div class="cta-eyebrow">¿Necesitas asesoría?</div>
+    <h2>Leer está bien.<br>Actuar es<br>mejor.</h2>
+    <p>Si un artículo te generó dudas sobre tu situación específica, la primera conversación con Vética es sin costo — y sin compromiso.</p>
+  </div>
+  <div class="cta-right">
+    <div class="cta-btns">
+      <a href="#" class="btn-cta-lima">Agenda una asesoría</a>
+      <a href="#" class="btn-cta-lila">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+        Escribir por WhatsApp
+      </a>
+    </div>
+    <div class="cta-trust">
+      <div class="cta-trust-item">Primera reunión sin costo</div>
+      <div class="cta-trust-item">Respuesta en menos de 24 horas</div>
+      <div class="cta-trust-item">Sin lenguaje jurídico innecesario</div>
+    </div>
+    <div class="cta-contact">
+      <p>O escríbenos directo</p>
+      <div class="cta-contact-row">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+        WhatsApp — respuesta rápida
+      </div>
+      <div class="cta-contact-row">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        hola@vetica.co
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo-wrap"><svg width="100%" height="100%" id="Capa_1" xmlns="http://www.w3.org/2000/svg" viewBox="100 255 530 210"><defs><style>.ld-1{fill:#e6ff82;}.ld-1,.ld-2{stroke-width:0px;}.ld-2{fill:#002612;}</style></defs><path class="ld-1" d="M222.4,293.7l13.39-16.14h-13.73l-9.27,16.14h9.61ZM256.73,408.02h-64.03v-41.2h57.16v-12.01h-57.16v-41.2h62.31v-12.01h-77.07v118.44h78.79v-12.01Z"/><path class="ld-1" d="M366.59,313.61v-12.01h-99.21v12.01h42.23v106.42h14.76v-106.42h42.23Z"/><path class="ld-1" d="M398.51,420.03v-118.44h-14.76v118.44h14.76Z"/><path class="ld-1" d="M475.93,299.19c-33.64,0-55.96,26.09-55.96,62.14s19.23,61.11,53.73,61.11c31.24,0,47.2-18.71,49.43-40.17l.17-1.72h-14.76l-.34,1.72c-3.43,16.99-13.9,28.49-33.64,28.49-23.34,0-38.11-20.94-38.11-50.12s14.93-49.78,39.14-49.78c19.74,0,30.21,11.5,33.64,28.49l.34,1.72h14.76l-.17-1.72c-2.4-23.17-18.2-40.17-48.23-40.17Z"/><path class="ld-1" d="M165.76,300.8h-12.23l-11.01,108.12h-12.54l-11.01-108.12h-12.23l12.23,120.36h34.56l12.23-120.36Z"/><path class="ld-1" d="M593.27,420.56l-12.23-120.36h-34.56l-12.23,120.36h12.23l4.43-43.89h25.54l4.59,43.89h12.23ZM552.13,364.43l5.35-52h12.54l5.2,52h-23.09Z"/></svg></div>
+      <p class="footer-desc">Firma legal boutique. Acompañamos empresas, marcas y personas en sus decisiones jurídicas más importantes.</p>
+      <div class="footer-social">
+        <div class="social-pill">LinkedIn</div>
+        <div class="social-pill">Instagram</div>
+        <div class="social-pill">WhatsApp</div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Servicios</h5>
+      <a href="#">Derecho corporativo</a>
+      <a href="#">Propiedad intelectual</a>
+      <a href="#">Contratos y patrimonio</a>
+      <a href="#">Negocios digitales</a>
+      <a href="#">Acompañamiento recurrente</a>
+    </div>
+    <div class="footer-col">
+      <h5>Firma</h5>
+      <a href="#">Nosotros</a>
+      <a href="#">Cómo trabajamos</a>
+      <a href="#" class="active">Blog</a>
+    </div>
+    <div class="footer-col">
+      <h5>Contacto</h5>
+      <a href="#">Agenda una asesoría</a>
+      <a href="#">Test legal</a>
+      <a href="#">WhatsApp</a>
+      <a href="#">hola@vetica.co</a>
+    </div>
+    <div class="footer-col">
+      <h5>Legal</h5>
+      <a href="#">Política de privacidad</a>
+      <a href="#">Términos y condiciones</a>
+      <a href="#">Habeas data</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Vética Jurídica. Todos los derechos reservados.</span>
+    <span>Bogotá, Colombia</span>
+  </div>
+</footer>
+
+</body>
+</html>
